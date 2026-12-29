@@ -202,10 +202,12 @@ body.dark #dash .dov .dh span{background:#6e3030;color:#ffd0cc}body.dark #dash .
  #shareBtn{order:2;margin-top:4px}
  #side footer{padding:10px 8px 16px}
  input,textarea,select,[contenteditable]{font-size:16px!important}
- #empty .mobileOpen{display:block}
 }
 /* Mobile empty state button */
 #empty .mobileOpen{display:none;margin-top:16px;padding:12px 20px;font-size:16px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer}
+@media(max-width:700px){
+ #empty .mobileOpen{display:block}
+}
 /* Touch: show table controls on tap */
 @media(hover:none){
  .cathead .acts,.note .acts{opacity:1}
