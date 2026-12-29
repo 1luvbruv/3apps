@@ -202,7 +202,10 @@ body.dark #dash .dov .dh span{background:#6e3030;color:#ffd0cc}body.dark #dash .
  #shareBtn{order:2;margin-top:4px}
  #side footer{padding:10px 8px 16px}
  input,textarea,select,[contenteditable]{font-size:16px!important}
+ #empty .mobileOpen{display:block}
 }
+/* Mobile empty state button */
+#empty .mobileOpen{display:none;margin-top:16px;padding:12px 20px;font-size:16px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer}
 /* Touch: show table controls on tap */
 @media(hover:none){
  .cathead .acts,.note .acts{opacity:1}
@@ -220,7 +223,7 @@ body.dark #dash .dov .dh span{background:#6e3030;color:#ffd0cc}body.dark #dash .
 <button data-c="insertUnorderedList" title="Bulleted list (Ctrl+L or Ctrl+Shift+8)">• List</button><button data-c="insertOrderedList" title="Numbered list (Ctrl+Shift+L or Ctrl+Shift+7)">1. List</button>
 <button id="toggleBtn" title="Toggle list (type &quot;&gt; &quot; at line start). Ctrl+G groups the selected lines into a toggle, Ctrl+Shift+G ungroups">▸ Toggle</button><button id="todoBtn" title="To-do list (Ctrl+Shift+9)">☑ To-do</button><button id="imgBtn" title="Insert image (or paste/drag an image)">🖼 Image</button><input type="file" id="imgFile" accept="image/*" multiple hidden><button id="tblBtn" title="Insert table (3×3)">▦ Table</button><span id="hlWrap"><button id="hlBtn" title="Highlight (Ctrl+Shift+H)">🖍 Highlight</button><button id="hlDrop" title="Highlight color">▾</button><div id="hlMenu" hidden></div></span><button id="linkBtn" title="Insert link (Ctrl+K)">🔗 Link</button><span id="status"></span>
 <select id="moveSel" title="Move to"></select><button id="todayBtn" title="Show/hide the Today dashboard">📋 Today<span class="cnt" hidden></span></button></div>
-<div id="page"><div id="dash" hidden></div><div id="inner"><div id="empty">Select or create a note</div>
+<div id="page"><div id="dash" hidden></div><div id="inner"><div id="empty">Select or create a note<button class="mobileOpen" id="emptyOpenSide">☰ Open notes list</button></div>
 <div id="noteView" hidden><div id="noteHeader"><input id="title" placeholder="Untitled"><button id="shareBtn" title="Share this page">📤 Share</button></div><div id="editor" contenteditable="true" data-ph="Start typing… (tip: # , ## , - , 1. , [] )"></div><div id="pview" hidden></div></div></div></div></main>
 <div id="shareMod" hidden></div>
 <div id="importMod" hidden></div>
@@ -848,7 +851,8 @@ $('#sideClose').onclick=closeSide;
 $('#sideOverlay').onclick=closeSide;
 function isMobile(){return window.innerWidth<=700}
 const origOpen=open;
-open=function(){origOpen();if(isMobile()&&cur())closeSide()};
+open=function(){origOpen();if(isMobile()){if(cur())closeSide();else openSide()}};
+$('#emptyOpenSide').onclick=openSide;
 // Swipe to close sidebar
 let touchStartX=0,touchStartY=0,touchEl=null;
 $('#side').addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;touchEl=e.target},{passive:true});
