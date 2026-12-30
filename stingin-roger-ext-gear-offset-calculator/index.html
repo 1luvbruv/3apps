@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>stingin roger EXT GEAR OFFSET CALCULATOR</title>
+<meta name="description" content="Gratis Max for Live audio-effect voor Ableton Live. Download en handleiding.">
+<style>
+:root{--bg:#f7f7f8;--card:#fff;--text:#18181b;--muted:#6b7280;--border:#e5e7eb;--accent:#4f46e5;--accent-text:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f12;--card:#18181c;--text:#f4f4f5;--muted:#a1a1aa;--border:#2a2a30;--accent:#818cf8;--accent-text:#0f0f12}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:2rem 1.25rem 3rem}
+.back{color:var(--muted);font-size:.9rem;text-decoration:none}
+.back:hover{color:var(--text)}
+.download{display:inline-block;margin:1.25rem 0 1.75rem;background:var(--accent);color:var(--accent-text);text-decoration:none;font-weight:700;font-size:1.15rem;padding:.85rem 1.4rem;border-radius:12px}
+.download:hover{filter:brightness(1.1)}
+.guide{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem 1.35rem 1.4rem}
+.guide h1{margin:0;font-size:clamp(1.25rem,4vw,1.6rem);letter-spacing:-.02em;line-height:1.25}
+.guide .sub{margin:.35rem 0 1rem;color:var(--muted)}
+.guide ol,.guide ul{margin:.4rem 0 0;padding-left:1.3rem}
+.guide li{margin:.35rem 0}
+.guide h2{margin:1.35rem 0 .4rem;font-size:1rem;letter-spacing:.04em}
+.guide ul ul{margin:.25rem 0 .2rem}
+footer{color:var(--muted);font-size:.85rem;margin-top:2rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← all 3apps</a>
+<div><a class="download" href="stingin-roger-ext-gear-offset-calculator.zip" download>Download</a></div>
+<article class="guide">
+<h1>stingin roger EXT GEAR OFFSET CALCULATOR</h1>
+<p class="sub">Ableton Live + Max for Live</p>
+<ol>
+<li>Pak de zip uit en sleep het .amxd-bestand op een audiotrack.</li>
+<li>Kies bij die track de ingang van je gear en zet Monitor op In.</li>
+<li>Zet Settings &gt; Audio &gt; Driver Error Compensation op 0.</li>
+<li>Zet bij Settings &gt; Tempo &amp; MIDI &gt; Output Ports &gt; jouw gear:
+   Sync aan, MIDI Clock Sync Delay op 0.</li>
+<li>Zet op je gear een korte, droge klik op elke tel.</li>
+<li>Druk op Play in Live.</li>
+<li>Zet Measure Live aan, druk op Reset en wacht op 16 hits.</li>
+<li>Vul het grote getal in (met de min) bij MIDI Clock Sync Delay.</li>
+<li>Stop, Play, Reset. Het getal moet nu rond 0 zitten. Klaar!</li>
+</ol>
+<h2>EXTRA</h2>
+<ul>
+<li>Offset gigantisch (50 ms of meer)? Doe eerst dit en meet dan opnieuw:
+  <ul>
+    <li>a. Zet Settings &gt; Audio &gt; Buffer Size lager: 128 of 64.
+     Kraakt het? Ga terug omhoog.</li>
+    <li>b. Kies je gear als audio-input en audio-output, als dat kan.</li>
+  </ul>
+  Bij ons ging het zo van 148 naar 39,5 ms.</li>
+<li>Meet opnieuw als je de buffer of audio-interface verandert.</li>
+<li>Laat plugins die vertraging toevoegen uit tijdens het meten en opnemen.</li>
+<li>De allereerste klik kan te laat komen. Start daarom een paar maten
+  vroeger en laat Live opnemen met Punch-In.</li>
+<li>Gear krijgt te weinig stroom via USB? Dan kan het geluid wegvallen.
+  Gebruik de eigen voeding of een sterke powerbank.</li>
+<li>Track Delay in de mixer is iets anders: dat verschuift alleen het
+  afspelen van een track, niet je opname. Handig voor groove.</li>
+</ul>
+</article>
+<footer>Made by Tom · 3apps</footer>
+</div>
+</body>
+</html>
