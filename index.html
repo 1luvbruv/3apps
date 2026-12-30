@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>3apps — Tom's little web apps</title>
-<meta name="description" content="Small, self-made web apps by Tom. Free, run in your browser.">
+<meta name="description" content="Small, self-made tools by Tom. Free web apps that run in your browser, plus Max for Live downloads.">
 <style>
 :root{--bg:#f7f7f8;--card:#fff;--text:#18181b;--muted:#6b7280;--border:#e5e7eb;--accent:#4f46e5;--accent-text:#fff;--tag:#eef2ff;--tag-text:#3730a3}
 @media (prefers-color-scheme:dark){:root{--bg:#0f0f12;--card:#18181c;--text:#f4f4f5;--muted:#a1a1aa;--border:#2a2a30;--accent:#818cf8;--accent-text:#0f0f12;--tag:#23233a;--tag-text:#c7d2fe}}
@@ -15,6 +15,9 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 header h1{font-size:clamp(2rem,5vw,3rem);margin:0;letter-spacing:-.03em}
 header h1 span{color:var(--accent)}
 header p{color:var(--muted);margin:.5rem 0 2.5rem;max-width:40rem}
+.section{margin:0 0 2.75rem}
+.section h2{margin:0 0 .35rem;font-size:1.2rem;letter-spacing:-.02em}
+.section .lead{color:var(--muted);margin:0 0 1.15rem;max-width:40rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
@@ -33,13 +36,23 @@ footer{color:var(--muted);font-size:.85rem;margin-top:3rem;text-align:center}
 <div class="wrap">
 <header>
 <h1><span>3</span>apps</h1>
-<p>Small, self-made web apps by Tom. Free, no sign-up — they run right in your browser.</p>
+<p>Small, self-made tools by Tom. Free, no sign-up.</p>
 </header>
-<main class="grid" id="projects" aria-label="Projects"></main>
+<main>
+<section class="section" aria-labelledby="web-apps-heading">
+<h2 id="web-apps-heading">Web apps</h2>
+<p class="lead">They run right in your browser.</p>
+<div class="grid" id="projects" aria-label="Web apps"></div>
+</section>
+<section class="section" aria-labelledby="audio-heading">
+<h2 id="audio-heading">Audio &amp; M4L tools</h2>
+<div class="grid" id="audio-tools" aria-label="Audio and M4L tools"></div>
+</section>
+</main>
 <footer>Made by Tom · 3apps</footer>
 </div>
 <script>
-// ===== Add new projects here (see README.md) =====
+// ===== Add new web apps here (see README.md) =====
 const PROJECTS = [
   {
     name: "3notion",
@@ -70,20 +83,34 @@ const PROJECTS = [
     tags: ["Background removal", "Pick person / text / background", "Click to add or remove", "Cartoon / comic / pop art / sketch", "AI upscale 2× / 4×", "Sticker border & shadow", "Transparent PNG"]
   }
 ];
+// ===== Add new audio / Max for Live tools here (see README.md) =====
+const AUDIO_TOOLS = [
+  {
+    name: "stingin roger EXT GEAR OFFSET CALCULATOR",
+    url: "stingin-roger-ext-gear-offset-calculator/",
+    image: "assets/stingin-roger-ext-gear-offset-calculator.png",
+    description: "Free Max for Live audio effect for Ableton Live. Measures how late external gear comes in and gives the value to enter as MIDI Clock Sync Delay. Needs Max for Live (included in Live Suite).",
+    tags: ["Max for Live", "Ableton Live", "MIDI Clock Sync Delay", "Download .amxd"],
+    action: "Open tool →"
+  }
+];
 // ==================================================
-const grid = document.getElementById("projects");
-for (const p of PROJECTS) {
-  const card = document.createElement("article");
-  card.className = "card";
-  if (p.image) { const img = document.createElement("img"); img.src = p.image; img.alt = p.name + " screenshot"; img.loading = "lazy"; card.append(img); }
-  const body = document.createElement("div"); body.className = "body";
-  const h = document.createElement("h2"); h.textContent = p.name;
-  const d = document.createElement("p"); d.textContent = p.description;
-  const ul = document.createElement("ul"); ul.className = "tags";
-  for (const t of p.tags || []) { const li = document.createElement("li"); li.textContent = t; ul.append(li); }
-  const a = document.createElement("a"); a.className = "open"; a.href = p.url; a.textContent = "Open app →";
-  body.append(h, d, ul, a); card.append(body); grid.append(card);
+function renderCards(list, grid, defaultAction) {
+  for (const p of list) {
+    const card = document.createElement("article");
+    card.className = "card";
+    if (p.image) { const img = document.createElement("img"); img.src = p.image; img.alt = p.name + " screenshot"; img.loading = "lazy"; card.append(img); }
+    const body = document.createElement("div"); body.className = "body";
+    const h = document.createElement("h2"); h.textContent = p.name;
+    const d = document.createElement("p"); d.textContent = p.description;
+    const ul = document.createElement("ul"); ul.className = "tags";
+    for (const t of p.tags || []) { const li = document.createElement("li"); li.textContent = t; ul.append(li); }
+    const a = document.createElement("a"); a.className = "open"; a.href = p.url; a.textContent = p.action || defaultAction;
+    body.append(h, d, ul, a); card.append(body); grid.append(card);
+  }
 }
+renderCards(PROJECTS, document.getElementById("projects"), "Open app →");
+renderCards(AUDIO_TOOLS, document.getElementById("audio-tools"), "Open tool →");
 </script>
 </body>
 </html>
